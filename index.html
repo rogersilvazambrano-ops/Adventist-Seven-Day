@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Igreja Adventista do Sétimo Dia — Central Santa Maria</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --gold:        #c8a84b;
+      --gold-light:  #e2c97e;
+      --gold-pale:   #fdf6e3;
+      --silver:      #b0b8c1;
+      --silver-light:#dde3ea;
+      --silver-pale: #f2f4f7;
+      --white:       #ffffff;
+      --dark:        #1a1d22;
+      --dark2:       #20242b;
+      --mid:         #4a5160;
+      --muted:       #7a8494;
+      --radius:      12px;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Noto Sans', sans-serif; background: var(--white); color: var(--dark); overflow-x: hidden; }
+
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--silver-pale); }
+    ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+    /* ── NAV ── */
+    #navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 2.5rem; height: 70px;
+      background: rgba(255,255,255,0);
+      transition: background 0.4s, box-shadow 0.4s, backdrop-filter 0.4s;
+    }
+    #navbar.scrolled {
+      background: rgba(255,255,255,0.93);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 1px 30px rgba(0,0,0,0.07);
+    }
+    .nav-brand { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+    .nav-symbol { width: 46px; height: 46px; transition: opacity 0.3s; }
+    .nav-name {
+      font-size: 11.5px; font-weight: 600; line-height: 1.45;
+      color: rgba(255,255,255,0.9); max-width: 210px;
+      transition: color 0.3s;
+    }
+    #navbar.scrolled .nav-name { color: var(--dark); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: rgba(255,255,255,0.75); text-decoration: none; font-size: 14px;
+      position: relative; padding-bottom: 3px; transition: color 0.2s;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: 0; left: 0; right: 100%;
+      height: 1.5px; background: var(--gold); transition: right 0.3s;
+    }
+    .nav-links a:hover::after { right: 0; }
+    .nav-links a:hover { color: white; }
+    #navbar.scrolled .nav-links a { color: var(--mid); }
+    #navbar.scrolled .nav-links a:hover { color: var(--dark); }
+
+    /* ── HERO ── */
+    #hero {
+      position: relative; height: 100vh; min-height: 620px;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center; overflow: hidden;
+      background: var(--dark2);
+    }
+    #particles-canvas { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 25% 55%, rgba(200,168,75,0.14) 0%, transparent 55%),
+                  radial-gradient(ellipse at 75% 25%, rgba(176,184,193,0.07) 0%, transparent 55%),
+                  linear-gradient(155deg, #141720 0%, #1c2028 55%, #24282f 100%);
+    }
+    .hero-cross-bg {
+      position: absolute; right: 6%; top: 50%; transform: translateY(-50%);
+      opacity: 0.035; pointer-events: none;
+    }
+    .hero-content { position: relative; z-index: 2; max-width: 720px; padding: 0 2rem; }
+    .hero-pill {
+      display: inline-block; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--gold-light); border: 1px solid rgba(200,168,75,0.3);
+      padding: 6px 20px; border-radius: 40px; margin-bottom: 1.75rem;
+      animation: fadeUp 0.8s ease both;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 5vw, 3.9rem);
+      font-weight: 700; line-height: 1.15; color: white;
+      margin-bottom: 1.25rem;
+      animation: fadeUp 0.8s 0.15s ease both;
+    }
+    .hero-title em { color: var(--gold-light); font-style: normal; }
+    .hero-sub {
+      font-size: 1.05rem; color: rgba(255,255,255,0.55);
+      line-height: 1.8; max-width: 480px; margin: 0 auto 2.5rem;
+      animation: fadeUp 0.8s 0.3s ease both;
+    }
+    .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; animation: fadeUp 0.8s 0.45s ease both; }
+    .btn-gold {
+      background: var(--gold); color: white; border: none;
+      padding: 0.82rem 2rem; border-radius: 4px;
+      font: 600 14px/1 'Noto Sans', sans-serif; cursor: pointer;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      box-shadow: 0 4px 22px rgba(200,168,75,0.35);
+    }
+    .btn-gold:hover { background: #b5963e; transform: translateY(-2px); box-shadow: 0 8px 30px rgba(200,168,75,0.45); }
+    .btn-ghost {
+      background: transparent; color: rgba(255,255,255,0.8);
+      border: 1px solid rgba(255,255,255,0.28); padding: 0.82rem 2rem;
+      border-radius: 4px; font: 400 14px/1 'Noto Sans', sans-serif; cursor: pointer;
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
+    }
+    .btn-ghost:hover { border-color: rgba(255,255,255,0.65); color: white; background: rgba(255,255,255,0.07); }
+    .scroll-hint {
+      position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+      z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 6px;
+      opacity: 0; animation: fadeIn 1s 1.4s ease forwards;
+    }
+    .scroll-hint span { font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.3); }
+    .scroll-arrow { width: 18px; height: 18px; border-right: 1.5px solid rgba(255,255,255,0.25); border-bottom: 1.5px solid rgba(255,255,255,0.25); transform: rotate(45deg); animation: bounce 1.8s ease-in-out infinite; }
+
+    /* ── COUNTDOWN ── */
+    #countdown-bar {
+      background: var(--dark); padding: 1.25rem 2rem;
+      display: flex; align-items: center; justify-content: center; gap: 2rem; flex-wrap: wrap;
+    }
+    .cnt-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--gold-light); font-weight: 600; }
+    .cnt-units { display: flex; gap: 1rem; align-items: center; }
+    .cnt-unit { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+    .cnt-num {
+      font-family: 'Playfair Display', serif; font-size: 1.9rem; font-weight: 700;
+      color: white; min-width: 54px; text-align: center;
+      background: rgba(200,168,75,0.1); border: 1px solid rgba(200,168,75,0.18);
+      border-radius: 6px; padding: 5px 8px;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+    .cnt-lbl { font-size: 9px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+    .cnt-sep { font-size: 1.5rem; color: rgba(200,168,75,0.5); margin-bottom: 14px; }
+    .cnt-event { font-size: 13px; color: rgba(255,255,255,0.5); }
+
+    /* ── SECTIONS ── */
+    section { padding: 5rem 2rem; }
+    .section-inner { max-width: 1080px; margin: 0 auto; }
+    .section-tag { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); font-weight: 700; margin-bottom: 0.5rem; }
+    .section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 700; color: var(--dark); line-height: 1.3; margin-bottom: 0.75rem; }
+    .section-divider { width: 44px; height: 2px; background: var(--gold); border-radius: 2px; margin-bottom: 2.5rem; }
+
+    /* ── REVEAL ── */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ── SOBRE ── */
+    #sobre { background: white; }
+    .sobre-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+    .sobre-text p { font-size: 15px; color: var(--mid); line-height: 1.85; margin-bottom: 1rem; }
+    .pillars { display: flex; flex-direction: column; gap: 0.9rem; }
+    .pillar {
+      display: flex; align-items: flex-start; gap: 1rem;
+      padding: 1rem 1.25rem; background: var(--silver-pale);
+      border-radius: var(--radius); border: 1px solid var(--silver-light);
+      cursor: default;
+      transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s, background 0.4s;
+    }
+    .pillar:hover { border-color: var(--gold); transform: translateX(6px); box-shadow: 0 4px 20px rgba(200,168,75,0.1); }
+    .pillar-icon { flex-shrink: 0; width: 38px; height: 38px; background: rgba(200,168,75,0.12); border-radius: 8px; display: flex; align-items: center; justify-content: center; }
+    .pillar-icon svg { width: 20px; height: 20px; stroke: var(--gold); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .pillar-title { font-size: 14px; font-weight: 700; color: var(--dark); margin-bottom: 2px; }
+    .pillar-desc { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+    /* ── SÁBADO ── */
+    #sabado { background: var(--dark2); }
+    #sabado .section-title { color: white; }
+    #sabado .section-tag { color: var(--gold-light); }
+    .sabado-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; align-items: center; }
+    .sabado-text p { font-size: 15px; color: rgba(255,255,255,0.65); line-height: 1.85; margin-bottom: 1rem; }
+    .sabado-text p strong { color: var(--gold-light); font-weight: 600; }
+    .sabado-verse {
+      background: rgba(200,168,75,0.08); border: 1px solid rgba(200,168,75,0.22);
+      border-radius: 14px; padding: 1.75rem 2rem; position: relative; overflow: hidden;
+      margin-top: 1.5rem;
+    }
+    .sabado-verse::before {
+      content: '\201C'; position: absolute; top: -1rem; left: 1rem;
+      font-family: 'Playfair Display', serif; font-size: 8rem;
+      color: rgba(200,168,75,0.12); line-height: 1; pointer-events: none;
+    }
+    .sabado-verse p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1rem; color: rgba(255,255,255,0.8); line-height: 1.7; position: relative; z-index: 1; margin-bottom: 0.75rem; }
+    .sabado-verse cite { font-size: 12px; color: var(--gold); font-style: normal; font-weight: 700; letter-spacing: 0.05em; }
+    .dias-creation {
+      display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px;
+    }
+    .dia-box {
+      border-radius: 8px; padding: 0.75rem 0.25rem;
+      text-align: center; border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.04);
+      transition: transform 0.2s;
+    }
+    .dia-box:hover { transform: translateY(-3px); }
+    .dia-box.sabado-box { background: rgba(200,168,75,0.15); border-color: rgba(200,168,75,0.35); }
+    .dia-num { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; color: rgba(255,255,255,0.3); display: block; }
+    .dia-box.sabado-box .dia-num { color: var(--gold-light); }
+    .dia-lbl { font-size: 9px; text-transform: uppercase; letter-spacing: 0.08em; color: rgba(255,255,255,0.25); margin-top: 3px; display: block; }
+    .dia-box.sabado-box .dia-lbl { color: var(--gold); font-weight: 700; }
+    .dia-icon { display: block; margin: 6px auto 0; font-size: 14px; }
+
+    /* ── CULTOS ── */
+    #cultos { background: var(--silver-pale); }
+    .cultos-tabs { display: flex; gap: 0.5rem; margin-bottom: 2rem; flex-wrap: wrap; }
+    .tab-btn {
+      padding: 0.55rem 1.25rem; border-radius: 40px;
+      border: 1px solid var(--silver-light); background: white;
+      font: 13px/1 'Noto Sans', sans-serif; color: var(--mid);
+      cursor: pointer; transition: all 0.2s;
+    }
+    .tab-btn.active, .tab-btn:hover { background: var(--gold); color: white; border-color: var(--gold); }
+    .cultos-day { display: none; }
+    .cultos-day.active { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.1rem; }
+    .culto-card {
+      background: white; border: 1px solid var(--silver-light);
+      border-radius: var(--radius); padding: 1.75rem 1.5rem;
+      position: relative; overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+      cursor: default;
+    }
+    .culto-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light), transparent);
+      opacity: 0; transition: opacity 0.3s;
+    }
+    .culto-card:hover { transform: translateY(-5px); box-shadow: 0 12px 40px rgba(0,0,0,0.09); border-color: rgba(200,168,75,0.4); }
+    .culto-card:hover::before { opacity: 1; }
+    .culto-badge {
+      display: inline-block; font-size: 10px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.12em; color: var(--gold);
+      background: rgba(200,168,75,0.1); border: 1px solid rgba(200,168,75,0.2);
+      border-radius: 40px; padding: 3px 12px; margin-bottom: 1rem;
+    }
+    .culto-nome { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 700; color: var(--dark); margin-bottom: 0.4rem; }
+    .culto-horario { font-size: 0.95rem; color: var(--muted); margin-bottom: 0.75rem; display: flex; align-items: center; gap: 6px; }
+    .culto-horario svg { width: 14px; height: 14px; stroke: var(--gold); fill: none; stroke-width: 2; }
+    .culto-desc { font-size: 13px; color: var(--muted); line-height: 1.6; }
+    .culto-icon-bg { position: absolute; bottom: 1rem; right: 1rem; opacity: 0.05; }
+    .culto-icon-bg svg { width: 52px; height: 52px; stroke: var(--dark); fill: none; stroke-width: 1; }
+
+    /* next service badge */
+    .next-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-size: 12px; color: var(--gold); font-weight: 600;
+      background: rgba(200,168,75,0.1); border: 1px solid rgba(200,168,75,0.25);
+      border-radius: 40px; padding: 5px 16px; margin-bottom: 1.75rem;
+    }
+    .pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); animation: pulse-anim 1.5s ease-in-out infinite; }
+
+    /* ── VERSÍCULO ROTATIVO ── */
+    #verso { background: white; padding: 4rem 2rem; }
+    .verso-card {
+      max-width: 740px; margin: 0 auto; background: var(--gold-pale);
+      border: 1px solid rgba(200,168,75,0.22); border-radius: 18px;
+      padding: 2.75rem 3rem; position: relative; text-align: center; overflow: hidden;
+    }
+    .verso-card::before {
+      content: '\201C'; position: absolute; top: -1rem; left: 1.5rem;
+      font-family: 'Playfair Display', serif; font-size: 10rem;
+      color: rgba(200,168,75,0.15); line-height: 1; pointer-events: none;
+    }
+    .verso-text { font-family: 'Playfair Display', serif; font-size: 1.25rem; color: var(--dark); line-height: 1.75; margin-bottom: 1.25rem; position: relative; z-index: 1; transition: opacity 0.5s; }
+    .verso-ref { font-size: 13px; color: var(--gold); font-weight: 700; letter-spacing: 0.05em; transition: opacity 0.5s; }
+
+    /* ── MINISTÉRIOS ── */
+    #ministerios { background: var(--silver-pale); }
+    .ministerios-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.1rem; }
+    .min-card {
+      background: white; border: 1px solid var(--silver-light);
+      border-radius: var(--radius); padding: 1.75rem 1.25rem; text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s; cursor: default;
+    }
+    .min-card:hover { transform: translateY(-5px); box-shadow: 0 12px 36px rgba(0,0,0,0.08); border-color: var(--gold); }
+    .min-icon { width: 56px; height: 56px; background: rgba(200,168,75,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; }
+    .min-icon svg { width: 26px; height: 26px; stroke: var(--gold); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .min-nome { font-size: 14px; font-weight: 700; color: var(--dark); margin-bottom: 0.4rem; }
+    .min-desc { font-size: 12px; color: var(--muted); line-height: 1.55; }
+
+    /* ── CONTATO ── */
+    #contato { background: white; }
+    .contato-layout { display: grid; grid-template-columns: 1fr 1.2fr; gap: 3.5rem; }
+    .contato-row { display: flex; align-items: flex-start; gap: 0.875rem; margin-bottom: 1.25rem; }
+    .c-icon { flex-shrink: 0; width: 36px; height: 36px; background: rgba(200,168,75,0.1); border-radius: 8px; display: flex; align-items: center; justify-content: center; }
+    .c-icon svg { width: 17px; height: 17px; stroke: var(--gold); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .c-label { font-size: 11px; font-weight: 700; color: var(--dark); margin-bottom: 2px; text-transform: uppercase; letter-spacing: 0.06em; }
+    .c-val { font-size: 13px; color: var(--mid); line-height: 1.55; }
+    .form-card { background: var(--silver-pale); border: 1px solid var(--silver-light); border-radius: 16px; padding: 2rem; }
+    .form-card h3 { font-size: 1rem; font-weight: 700; color: var(--dark); margin-bottom: 1.25rem; }
+    .fg { margin-bottom: 1rem; }
+    .fg label { display: block; font-size: 11px; font-weight: 700; color: var(--mid); margin-bottom: 0.4rem; text-transform: uppercase; letter-spacing: 0.06em; }
+    .fg input, .fg textarea, .fg select {
+      width: 100%; padding: 0.7rem 0.95rem;
+      border: 1px solid var(--silver-light); border-radius: 8px;
+      font: 14px/1.5 'Noto Sans', sans-serif; color: var(--dark);
+      background: white; outline: none; transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .fg input:focus, .fg textarea:focus, .fg select:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(200,168,75,0.12); }
+    .fg textarea { min-height: 110px; resize: vertical; }
+    .btn-gold-full {
+      width: 100%; padding: 0.85rem; background: var(--gold); color: white; border: none;
+      border-radius: 8px; font: 600 14px/1 'Noto Sans', sans-serif;
+      cursor: pointer; letter-spacing: 0.03em;
+      transition: background 0.2s, transform 0.15s; margin-top: 0.5rem;
+    }
+    .btn-gold-full:hover { background: #b5963e; transform: translateY(-1px); }
+    .form-toast { display: none; background: rgba(200,168,75,0.12); border: 1px solid rgba(200,168,75,0.3); border-radius: 8px; padding: 0.75rem 1rem; font-size: 14px; color: var(--dark); margin-top: 1rem; text-align: center; }
+
+    /* ── FOOTER ── */
+    footer { background: var(--dark2); padding: 2.75rem; text-align: center; }
+    .footer-brand { display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 1.25rem; }
+    .footer-name { font-family: 'Playfair Display', serif; font-size: 15px; color: rgba(255,255,255,0.7); }
+    footer p { font-size: 13px; color: rgba(255,255,255,0.28); line-height: 1.7; }
+    footer strong { color: rgba(255,255,255,0.55); }
+    .footer-div { width: 40px; height: 1px; background: rgba(200,168,75,0.3); margin: 1rem auto; }
+    .footer-links { display: flex; justify-content: center; gap: 1.5rem; margin-bottom: 1rem; flex-wrap: wrap; }
+    .footer-links a { font-size: 13px; color: rgba(255,255,255,0.35); text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--gold); }
+
+    /* ── KEYFRAMES ── */
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes bounce { 0%, 100% { transform: rotate(45deg) translateY(0); } 50% { transform: rotate(45deg) translateY(5px); } }
+    @keyframes pulse-anim { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.5); opacity: 0.5; } }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .sobre-layout, .sabado-layout, .contato-layout { grid-template-columns: 1fr; }
+      .ministerios-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      .ministerios-grid { grid-template-columns: 1fr 1fr; }
+      .nav-links { display: none; }
+      .hero-title { font-size: 2.1rem; }
+      .cnt-units { gap: 0.5rem; }
+      .cnt-num { font-size: 1.5rem; min-width: 44px; }
+      .dias-creation { grid-template-columns: repeat(7, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════ NAV ══════════════ -->
+<nav id="navbar">
+  <a class="nav-brand" href="#">
+    <!-- Official IASD symbol SVG — flame + cross + open Bible -->
+    <svg class="nav-symbol" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Outer circle -->
+      <circle cx="60" cy="60" r="56" stroke="rgba(200,168,75,0.5)" stroke-width="2"/>
+      <!-- Open Bible pages -->
+      <path d="M18 78 Q60 70 60 70 Q60 70 102 78 L102 92 Q60 84 60 84 Q60 84 18 92 Z" fill="rgba(255,255,255,0.75)"/>
+      <line x1="60" y1="70" x2="60" y2="92" stroke="rgba(200,168,75,0.6)" stroke-width="1.5"/>
+      <!-- Cross vertical -->
+      <rect x="54" y="32" width="12" height="42" rx="3" fill="rgba(255,255,255,0.85)"/>
+      <!-- Cross horizontal -->
+      <rect x="36" y="46" width="48" height="11" rx="3" fill="rgba(255,255,255,0.85)"/>
+      <!-- Flame -->
+      <path d="M60 16 C60 16 51 25 51 33 C51 38.5 54.5 41.5 57.5 40.5 C57.5 40.5 53 36 57 30 C57 30 55 36 60 36 C65 36 63 30 63 30 C67 36 62.5 40.5 62.5 40.5 C65.5 41.5 69 38.5 69 33 C69 25 60 16 60 16Z" fill="#c8a84b"/>
+      <path d="M60 20 C60 20 56 26.5 56 31 C56 33.5 57.5 35 59 34.5 C57.5 33 58.5 30 60 28.5 C61.5 30 62.5 33 61 34.5 C62.5 35 64 33.5 64 31 C64 26.5 60 20 60 20Z" fill="#e2c97e" opacity="0.7"/>
+    </svg>
+    <span class="nav-name">Igreja Adventista do Sétimo Dia<br>Central Santa Maria</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#sabado">Guarda do Sábado</a></li>
+    <li><a href="#cultos">Cultos</a></li>
+    <li><a href="#ministerios">Ministérios</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+</nav>
+
+<!-- ══════════════ HERO ══════════════ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <canvas id="particles-canvas"></canvas>
+  <svg class="hero-cross-bg" width="280" height="460" viewBox="0 0 280 460" fill="white">
+    <rect x="110" y="0" width="60" height="460" rx="10"/>
+    <rect x="0" y="140" width="280" height="60" rx="10"/>
+  </svg>
+  <div class="hero-content">
+    <span class="hero-pill">Bem-vindo à IASD Central Santa Maria</span>
+    <h1 class="hero-title">Liberdade, cura e<br><em>esperança em Jesus</em></h1>
+    <p class="hero-sub">Uma comunidade que acredita na Bíblia, guarda o sábado e vive na expectativa da breve e gloriosa volta de Jesus Cristo.</p>
+    <div class="hero-btns">
+      <button class="btn-gold" onclick="document.getElementById('cultos').scrollIntoView({behavior:'smooth'})">Ver programação</button>
+      <button class="btn-ghost" onclick="document.getElementById('sabado').scrollIntoView({behavior:'smooth'})">Guarda do Sábado</button>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span>Rolar</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- ══════════════ COUNTDOWN ══════════════ -->
+<div id="countdown-bar">
+  <span class="cnt-label">Próximo culto</span>
+  <div class="cnt-units">
+    <div class="cnt-unit"><span class="cnt-num" id="cnt-d">00</span><span class="cnt-lbl">Dias</span></div>
+    <span class="cnt-sep">:</span>
+    <div class="cnt-unit"><span class="cnt-num" id="cnt-h">00</span><span class="cnt-lbl">Horas</span></div>
+    <span class="cnt-sep">:</span>
+    <div class="cnt-unit"><span class="cnt-num" id="cnt-m">00</span><span class="cnt-lbl">Min</span></div>
+    <span class="cnt-sep">:</span>
+    <div class="cnt-unit"><span class="cnt-num" id="cnt-s">00</span><span class="cnt-lbl">Seg</span></div>
+  </div>
+  <span class="cnt-event" id="cnt-event">carregando...</span>
+</div>
+
+<!-- ══════════════ SOBRE ══════════════ -->
+<section id="sobre">
+  <div class="section-inner">
+    <p class="section-tag reveal">Quem somos</p>
+    <h2 class="section-title reveal reveal-delay-1">Fundamentados na Palavra de Deus</h2>
+    <div class="section-divider reveal reveal-delay-1"></div>
+    <div class="sobre-layout">
+      <div class="sobre-text reveal reveal-delay-2">
+        <p>A Igreja Adventista do Sétimo Dia — Central Santa Maria é parte de uma comunidade global com mais de 21 milhões de membros, unida pela crença na Bíblia e na breve volta de Jesus Cristo.</p>
+        <p>Nossa missão é anunciar o evangelho eterno de salvação a todas as pessoas, convidando-as a aceitar Jesus como Salvador pessoal e a se preparar para o Seu retorno glorioso.</p>
+        <p>Acreditamos que corpo, mente e espírito formam um todo inseparável — por isso promovemos um estilo de vida saudável e equilibrado, enraizado nos princípios bíblicos.</p>
+      </div>
+      <div class="pillars reveal reveal-delay-3">
+        <div class="pillar">
+          <div class="pillar-icon"><svg viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 012-2h13.4a.6.6 0 01.6.6v.4M4 19a2 2 0 002 2h14M4 19a2 2 0 012-2h14M18 21V7"/></svg></div>
+          <div><p class="pillar-title">A Bíblia</p><p class="pillar-desc">Fundamento infalível da nossa fé e prática cristã.</p></div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+          <div><p class="pillar-title">O Sábado</p><p class="pillar-desc">Guardamos o sétimo dia conforme o mandamento de Deus.</p></div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon"><svg viewBox="0 0 24 24"><path d="M12 2l2.5 6H21l-5.5 4 2.5 6L12 15l-6 3 2.5-6L3 8h6.5z"/></svg></div>
+          <div><p class="pillar-title">A volta de Jesus</p><p class="pillar-desc">Cremos na volta literal, visível e gloriosa de Cristo.</p></div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 10-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></div>
+          <div><p class="pillar-title">Saúde integral</p><p class="pillar-desc">Bem-estar físico, mental e espiritual como missão.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ GUARDA DO SÁBADO ══════════════ -->
+<section id="sabado">
+  <div class="section-inner">
+    <p class="section-tag reveal">Uma crença fundamental</p>
+    <h2 class="section-title reveal reveal-delay-1">A Guarda do Sábado</h2>
+    <div class="section-divider reveal reveal-delay-1"></div>
+    <div class="sabado-layout">
+      <div class="reveal reveal-delay-2">
+        <div class="sabado-text">
+          <p>Desde a criação do mundo, <strong>Deus separou o sétimo dia como santo</strong>. Após completar a criação em seis dias, Ele descansou no sétimo, abençoou-o e o santificou — tornando-o um sinal eterno de Sua soberania como Criador.</p>
+          <p>O quarto mandamento declara: <strong>"Lembra-te do dia do sábado, para santificá-lo."</strong> Guardar o sábado não é uma tradição humana, mas um convite de amor de Deus para que nos aproximemos d'Ele em descanso, adoração e comunhão.</p>
+          <p>Jesus afirmou que <strong>"o Filho do Homem é Senhor também do sábado"</strong> (Marcos 2:28) e o guardou fielmente durante toda a Sua vida terrena. Os adventistas do sétimo dia guardam o sábado do pôr do sol de sexta-feira ao pôr do sol de sábado, como um testemunho da fé no Deus Criador e Redentor.</p>
+        </div>
+        <div class="sabado-verse">
+          <p>"Assim foram concluídos os céus e a terra e todo o seu exército. E no sétimo dia completou Deus a obra que fizera; e descansou no sétimo dia de toda a obra que tinha feito. E abençoou Deus o sétimo dia e o santificou."</p>
+          <cite>— Gênesis 2:1-3</cite>
+        </div>
+      </div>
+      <div class="reveal reveal-delay-3">
+        <p style="font-size:12px;text-transform:uppercase;letter-spacing:0.14em;color:var(--gold);font-weight:700;margin-bottom:1.25rem;">Os Sete Dias da Criação</p>
+        <div class="dias-creation">
+          <div class="dia-box"><span class="dia-num">1</span><span class="dia-icon">💡</span><span class="dia-lbl">Luz</span></div>
+          <div class="dia-box"><span class="dia-num">2</span><span class="dia-icon">☁️</span><span class="dia-lbl">Firmamento</span></div>
+          <div class="dia-box"><span class="dia-num">3</span><span class="dia-icon">🌿</span><span class="dia-lbl">Plantas</span></div>
+          <div class="dia-box"><span class="dia-num">4</span><span class="dia-icon">⭐</span><span class="dia-lbl">Astros</span></div>
+          <div class="dia-box"><span class="dia-num">5</span><span class="dia-icon">🐦</span><span class="dia-lbl">Aves</span></div>
+          <div class="dia-box"><span class="dia-num">6</span><span class="dia-icon">🦁</span><span class="dia-lbl">Animais</span></div>
+          <div class="dia-box sabado-box"><span class="dia-num">7</span><span class="dia-icon">✨</span><span class="dia-lbl">Sábado</span></div>
+        </div>
+        <p style="font-size:12px;color:rgba(255,255,255,0.35);margin-top:0.75rem;line-height:1.6;">O sétimo dia foi <span style="color:var(--gold)">abençoado e santificado</span> por Deus desde a criação — antes mesmo de Israel existir como nação.</p>
+        <div style="margin-top:2rem;padding:1.25rem 1.5rem;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-radius:12px;">
+          <p style="font-size:11px;text-transform:uppercase;letter-spacing:0.14em;color:var(--gold);font-weight:700;margin-bottom:1rem;">O Quarto Mandamento</p>
+          <p style="font-size:13px;color:rgba(255,255,255,0.55);line-height:1.75;font-style:italic;">"Lembra-te do dia do sábado, para santificá-lo. Seis dias trabalharás e farás todos os teus trabalhos. Mas o sétimo dia é o sábado do Senhor teu Deus."</p>
+          <p style="font-size:12px;color:var(--gold);margin-top:0.75rem;font-weight:700;">— Êxodo 20:8-10</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ CULTOS ══════════════ -->
+<section id="cultos">
+  <div class="section-inner">
+    <p class="section-tag reveal">Programação semanal</p>
+    <h2 class="section-title reveal reveal-delay-1">Venha nos visitar</h2>
+    <div class="section-divider reveal reveal-delay-1"></div>
+    <div class="next-pill reveal reveal-delay-2">
+      <div class="pulse"></div>
+      <span id="next-service-text">Calculando próximo culto...</span>
+    </div>
+    <div class="cultos-tabs reveal reveal-delay-2">
+      <button class="tab-btn active" onclick="showDay('sabado-culto', this)">Sábado</button>
+      <button class="tab-btn" onclick="showDay('domingo-culto', this)">Domingo</button>
+      <button class="tab-btn" onclick="showDay('quarta-culto', this)">Quarta-feira</button>
+    </div>
+
+    <!-- SÁBADO -->
+    <div class="cultos-day active" id="sabado-culto">
+      <div class="culto-card reveal reveal-delay-1">
+        <span class="culto-badge">Sábado</span>
+        <p class="culto-nome">Estudo Bíblico (Escola Sabatina)</p>
+        <p class="culto-horario"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> 9h00 – 10h00</p>
+        <p class="culto-desc">Estudo aprofundado da lição bíblica em classes organizadas por faixa etária. Um momento especial de aprendizado e comunhão.</p>
+        <div class="culto-icon-bg"><svg viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 012-2h13.4a.6.6 0 01.6.6v.4M4 19a2 2 0 002 2h14M18 21V7"/></svg></div>
+      </div>
+      <div class="culto-card reveal reveal-delay-2">
+        <span class="culto-badge">Sábado</span>
+        <p class="culto-nome">Culto Divino</p>
+        <p class="culto-horario"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> 10h00 – 11h00</p>
+        <p class="culto-desc">Culto principal do sábado com pregação da Palavra, louvor, adoração e comunhão. O coração da nossa semana de fé.</p>
+        <div class="culto-icon-bg"><svg viewBox="0 0 24 24"><path d="M12 2l2.5 6H21l-5.5 4 2.5 6L12 15l-6 3 2.5-6L3 8h6.5z"/></svg></div>
+      </div>
+    </div>
+
+    <!-- DOMINGO -->
+    <div class="cultos-day" id="domingo-culto">
+      <div class="culto-card reveal reveal-delay-1">
+        <span class="culto-badge">Domingo</span>
+        <p class="culto-nome">Estudo Bíblico</p>
+        <p class="culto-horario"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> 19h00 – 20h00</p>
+        <p class="culto-desc">Aprofundamento na Palavra de Deus. Um momento de estudo e reflexão bíblica para toda a família.</p>
+        <div class="culto-icon-bg"><svg viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 012-2h13.4a.6.6 0 01.6.6v.4M4 19a2 2 0 002 2h14M18 21V7"/></svg></div>
+      </div>
+      <div class="culto-card reveal reveal-delay-2">
+        <span class="culto-badge">Domingo</span>
+        <p class="culto-nome">Culto</p>
+        <p class="culto-horario"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> 20h00 – 21h00</p>
+        <p class="culto-desc">Culto com pregação, louvor e oração. Uma oportunidade de edificação espiritual e comunhão com os irmãos.</p>
+        <div class="culto-icon-bg"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg></div>
+      </div>
+    </div>
+
+    <!-- QUARTA -->
+    <div class="cultos-day" id="quarta-culto">
+      <div class="culto-card reveal reveal-delay-1" style="max-width: 420px;">
+        <span class="culto-badge">Quarta-feira</span>
+        <p class="culto-nome">Culto de Meiosemana</p>
+        <p class="culto-horario"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> 19h00 – 20h00</p>
+        <p class="culto-desc">Culto de meio de semana com oração, louvor e edificação espiritual. Aberto para toda a comunidade e visitantes.</p>
+        <div class="culto-icon-bg"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ VERSÍCULO ══════════════ -->
+<section id="verso">
+  <div class="verso-card reveal">
+    <p class="verso-text" id="verse-text">"Porque Deus amou o mundo de tal maneira que deu o seu Filho unigênito, para que todo aquele que nele crê não pereça, mas tenha a vida eterna."</p>
+    <p class="verso-ref" id="verse-ref">— João 3:16</p>
+  </div>
+</section>
+
+<!-- ══════════════ MINISTÉRIOS ══════════════ -->
+<section id="ministerios">
+  <div class="section-inner">
+    <p class="section-tag reveal">Nossa comunidade</p>
+    <h2 class="section-title reveal reveal-delay-1">Ministérios e departamentos</h2>
+    <div class="section-divider reveal reveal-delay-1"></div>
+    <div class="ministerios-grid">
+      <div class="min-card reveal reveal-delay-1">
+        <div class="min-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87m-4-12a4 4 0 010 7.75"/></svg></div>
+        <p class="min-nome">Jovens Adventistas</p>
+        <p class="min-desc">Missão, crescimento espiritual e atividades para a juventude.</p>
+      </div>
+      <div class="min-card reveal reveal-delay-2">
+        <div class="min-icon"><svg viewBox="0 0 24 24"><path d="M12 2L8 6H4v4l-2 5 2 3h16l2-3-2-5V6h-4L12 2z"/></svg></div>
+        <p class="min-nome">Desbravadores</p>
+        <p class="min-desc">Clube de crianças e adolescentes com foco em caráter e liderança cristã.</p>
+      </div>
+      <div class="min-card reveal reveal-delay-3">
+        <div class="min-icon"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
+        <p class="min-nome">Louvor e Música</p>
+        <p class="min-desc">Grupos musicais que conduzem a adoração nos cultos e eventos especiais.</p>
+      </div>
+      <div class="min-card reveal reveal-delay-4">
+        <div class="min-icon"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></div>
+        <p class="min-nome">ADRA</p>
+        <p class="min-desc">Assistência e desenvolvimento para comunidades em situação de vulnerabilidade.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ CONTATO ══════════════ -->
+<section id="contato">
+  <div class="section-inner">
+    <p class="section-tag reveal">Fale conosco</p>
+    <h2 class="section-title reveal reveal-delay-1">Estamos prontos para receber você</h2>
+    <div class="section-divider reveal reveal-delay-1"></div>
+    <div class="contato-layout">
+      <div class="reveal reveal-delay-2">
+        <p style="font-size:15px;font-weight:700;color:var(--dark);margin-bottom:1.5rem">Informações da Igreja</p>
+        <div class="contato-row">
+          <div class="c-icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div><p class="c-label">Endereço</p><p class="c-val">Santa Maria, Rio Grande do Sul, Brasil</p></div>
+        </div>
+        <div class="contato-row">
+          <div class="c-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.81 19.79 19.79 0 01.02 8.18 2 2 0 012 6V3a2 2 0 012.18-2c1.07.01 2.1.23 3.07.65.55.24.86.84.78 1.44L7.5 5.26a17.78 17.78 0 005.24 5.24l1.17-.54c.6-.08 1.2.23 1.44.78.42.97.64 2 .65 3.07A2 2 0 0118.04 21z"/></svg></div>
+          <div><p class="c-label">Telefone</p><p class="c-val">(55) 3222-0000</p></div>
+        </div>
+        <div class="contato-row">
+          <div class="c-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+          <div><p class="c-label">E-mail</p><p class="c-val">central.sm@adventistas.org</p></div>
+        </div>
+        <div class="contato-row">
+          <div class="c-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+          <div><p class="c-label">Secretaria</p><p class="c-val">Segunda a sexta: 8h às 12h<br>Segunda a quinta: 14h às 17h</p></div>
+        </div>
+      </div>
+      <div class="form-card reveal reveal-delay-3">
+        <h3>Envie uma mensagem</h3>
+        <div class="fg"><label>Nome</label><input type="text" id="f-nome" placeholder="Seu nome completo"/></div>
+        <div class="fg"><label>E-mail</label><input type="email" id="f-email" placeholder="seuemail@exemplo.com"/></div>
+        <div class="fg">
+          <label>Assunto</label>
+          <select id="f-assunto">
+            <option value="">Selecione...</option>
+            <option>Quero visitar a Igreja</option>
+            <option>Estudos Bíblicos</option>
+            <option>Informações sobre cultos</option>
+            <option>Informações sobre o Sábado</option>
+            <option>Outros</option>
+          </select>
+        </div>
+        <div class="fg"><label>Mensagem</label><textarea id="f-msg" placeholder="Como podemos ajudá-lo?"></textarea></div>
+        <button class="btn-gold-full" id="send-btn" onclick="enviar()">Enviar mensagem</button>
+        <div class="form-toast" id="form-toast">✓ Mensagem enviada! Entraremos em contato em breve.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer>
+  <div class="footer-brand">
+    <svg width="38" height="38" viewBox="0 0 120 120" fill="none">
+      <circle cx="60" cy="60" r="56" stroke="rgba(200,168,75,0.3)" stroke-width="1.5"/>
+      <path d="M18 78 Q60 70 60 70 Q60 70 102 78 L102 92 Q60 84 60 84 Q60 84 18 92 Z" fill="rgba(255,255,255,0.2)"/>
+      <line x1="60" y1="70" x2="60" y2="92" stroke="rgba(200,168,75,0.4)" stroke-width="1.5"/>
+      <rect x="54" y="32" width="12" height="42" rx="3" fill="rgba(255,255,255,0.3)"/>
+      <rect x="36" y="46" width="48" height="11" rx="3" fill="rgba(255,255,255,0.3)"/>
+      <path d="M60 16 C60 16 51 25 51 33 C51 38.5 54.5 41.5 57.5 40.5 C57.5 40.5 53 36 57 30 C57 30 55 36 60 36 C65 36 63 30 63 30 C67 36 62.5 40.5 62.5 40.5 C65.5 41.5 69 38.5 69 33 C69 25 60 16 60 16Z" fill="#c8a84b"/>
+    </svg>
+    <span class="footer-name">Igreja Adventista do Sétimo Dia — Central Santa Maria</span>
+  </div>
+  <div class="footer-links">
+    <a href="#sobre">Sobre</a>
+    <a href="#sabado">Guarda do Sábado</a>
+    <a href="#cultos">Cultos</a>
+    <a href="#ministerios">Ministérios</a>
+    <a href="#contato">Contato</a>
+  </div>
+  <div class="footer-div"></div>
+  <p>© 2026 Igreja Adventista do Sétimo Dia — Central Santa Maria · <strong>adventistas.org</strong></p>
+  <p>Santa Maria, Rio Grande do Sul — Brasil</p>
+</footer>
+
+<!-- ══════════════════════════════════ JAVASCRIPT ══════════════════════════════════ -->
+<script>
+// ── 1. NAV SCROLL
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+}, { passive: true });
+
+// ── 2. PARTICLES
+(function(){
+  const canvas = document.getElementById('particles-canvas');
+  const ctx = canvas.getContext('2d');
+  let W, H, particles = [];
+  function resize(){ W = canvas.width = canvas.offsetWidth; H = canvas.height = canvas.offsetHeight; }
+  function P(){
+    this.reset = () => {
+      this.x = Math.random()*W; this.y = Math.random()*H;
+      this.r = Math.random()*1.6+0.3;
+      this.vx = (Math.random()-0.5)*0.28; this.vy = -Math.random()*0.35-0.05;
+      this.alpha = Math.random()*0.45+0.08;
+      this.color = Math.random()>0.45 ? 'rgba(200,168,75,' : 'rgba(180,188,200,';
+    };
+    this.reset();
+  }
+  function init(){ resize(); particles = Array.from({length:100}, ()=>new P()); }
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    particles.forEach(p => {
+      p.x+=p.vx; p.y+=p.vy;
+      if(p.y<-4) p.reset();
+      ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle = p.color+p.alpha+')'; ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  }
+  window.addEventListener('resize', resize);
+  init(); draw();
+})();
+
+// ── 3. SCROLL REVEAL
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); obs.unobserve(e.target); } });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// ── 4. CULTOS TABS
+function showDay(id, btn){
+  document.querySelectorAll('.cultos-day').forEach(d => d.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  // re-trigger reveal on newly shown cards
+  document.querySelectorAll('#'+id+' .reveal').forEach(el => {
+    el.classList.remove('visible');
+    setTimeout(()=>el.classList.add('visible'), 50);
+  });
+}
+
+// ── 5. COUNTDOWN — programação real
+const cultos = [
+  { weekday: 6, hour: 9,  min: 0,  label: 'Estudo Bíblico — Sáb 9h' },
+  { weekday: 6, hour: 10, min: 0,  label: 'Culto Divino — Sáb 10h' },
+  { weekday: 0, hour: 19, min: 0,  label: 'Estudo Bíblico — Dom 19h' },
+  { weekday: 0, hour: 20, min: 0,  label: 'Culto — Dom 20h' },
+  { weekday: 3, hour: 19, min: 0,  label: 'Culto de Meiosemana — Qua 19h' },
+];
+
+function nextCulto(){
+  const now = new Date();
+  let best = null, bestDiff = Infinity;
+  cultos.forEach(c => {
+    const t = new Date(now);
+    const diff = (c.weekday - t.getDay() + 7) % 7;
+    t.setDate(t.getDate() + diff);
+    t.setHours(c.hour, c.min, 0, 0);
+    if(t <= now) t.setDate(t.getDate() + 7);
+    const ms = t - now;
+    if(ms < bestDiff){ bestDiff = ms; best = { target: t, label: c.label }; }
+  });
+  return best;
+}
+
+const pad = n => String(n).padStart(2,'0');
+function flipNum(id, val){
+  const el = document.getElementById(id);
+  const v = pad(val);
+  if(el.textContent !== v){
+    el.style.transform = 'translateY(-6px)'; el.style.opacity = '0.3';
+    setTimeout(()=>{ el.textContent = v; el.style.transform=''; el.style.opacity=''; }, 120);
+  }
+}
+function updateCountdown(){
+  const ns = nextCulto(); if(!ns) return;
+  const ms = ns.target - new Date();
+  flipNum('cnt-d', Math.floor(ms/86400000));
+  flipNum('cnt-h', Math.floor((ms%86400000)/3600000));
+  flipNum('cnt-m', Math.floor((ms%3600000)/60000));
+  flipNum('cnt-s', Math.floor((ms%60000)/1000));
+  document.getElementById('cnt-event').textContent = ns.label;
+  document.getElementById('next-service-text').textContent = 'Próximo: ' + ns.label;
+}
+updateCountdown(); setInterval(updateCountdown, 1000);
+
+// ── 6. VERSE ROTATION
+const verses = [
+  { t: '"Porque Deus amou o mundo de tal maneira que deu o seu Filho unigênito, para que todo aquele que nele crê não pereça, mas tenha a vida eterna."', r: '— João 3:16' },
+  { t: '"Lembra-te do dia do sábado, para santificá-lo. Seis dias trabalharás e farás todos os teus trabalhos. Mas o sétimo dia é o sábado do Senhor teu Deus."', r: '— Êxodo 20:8-10' },
+  { t: '"Assim foram concluídos os céus e a terra. E no sétimo dia completou Deus a obra que fizera; e descansou no sétimo dia e o santificou."', r: '— Gênesis 2:1-3' },
+  { t: '"O Senhor é o meu pastor; nada me faltará."', r: '— Salmos 23:1' },
+  { t: '"Tudo posso naquele que me fortalece."', r: '— Filipenses 4:13' },
+  { t: '"Porque eu sei os pensamentos que tenho a vosso respeito, diz o Senhor; pensamentos de paz, e não de mal."', r: '— Jeremias 29:11' },
+];
+let vIdx = 0;
+setInterval(()=>{
+  vIdx = (vIdx+1) % verses.length;
+  const vt = document.getElementById('verse-text');
+  const vr = document.getElementById('verse-ref');
+  [vt,vr].forEach(e=>{ e.style.opacity='0'; });
+  setTimeout(()=>{
+    vt.textContent = verses[vIdx].t;
+    vr.textContent = verses[vIdx].r;
+    [vt,vr].forEach(e=>{ e.style.opacity='1'; });
+  }, 500);
+}, 7000);
+
+// ── 7. PILLAR MOUSE GLOW
+document.querySelectorAll('.pillar').forEach(el => {
+  el.addEventListener('mousemove', e => {
+    const r = el.getBoundingClientRect();
+    const x = ((e.clientX-r.left)/r.width*100).toFixed(1);
+    const y = ((e.clientY-r.top)/r.height*100).toFixed(1);
+    el.style.background = `radial-gradient(circle at ${x}% ${y}%, rgba(200,168,75,0.09) 0%, var(--silver-pale) 65%)`;
+  });
+  el.addEventListener('mouseleave', () => { el.style.background=''; });
+});
+
+// ── 8. FORM
+function enviar(){
+  const nome = document.getElementById('f-nome').value.trim();
+  const email = document.getElementById('f-email').value.trim();
+  const msg = document.getElementById('f-msg').value.trim();
+  const btn = document.getElementById('send-btn');
+  const toast = document.getElementById('form-toast');
+  const inputs = ['f-nome','f-email','f-msg'];
+  let ok = true;
+  inputs.forEach(id => {
+    const el = document.getElementById(id);
+    if(!el.value.trim()){ el.style.borderColor='#e24b4a'; ok=false; el.addEventListener('input',()=>el.style.borderColor='',{once:true}); }
+  });
+  if(!ok) return;
+  btn.textContent='Enviando...'; btn.disabled=true;
+  setTimeout(()=>{
+    btn.textContent='Enviada ✓'; btn.style.background='#5a9e6f';
+    toast.style.display='block';
+    setTimeout(()=>{
+      btn.textContent='Enviar mensagem'; btn.style.background=''; btn.disabled=false;
+      toast.style.display='none';
+      inputs.forEach(id => document.getElementById(id).value='');
+      document.getElementById('f-assunto').selectedIndex=0;
+    }, 4000);
+  }, 1200);
+}
+</script>
+</body>
+</html>
